@@ -1,0 +1,2 @@
+# El núcleo no requiere dependencias externas.
+# Las futuras dependencias deben fijarse con versiones exactas.

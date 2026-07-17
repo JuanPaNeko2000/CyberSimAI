@@ -1,28 +1,53 @@
 # CyberSimAI
-CyberSimAI es una plataforma que simula ciberataques y detecta anomalías en redes usando Machine Learning. Ejecuta ataques controlados, analiza patrones sospechosos y muestra los resultados en un dashboard interactivo. Se implementa con Python y Docker para asegurar modularidad y escalabilidad.
 
-CyberSimAI/
-│── .gitignore
-│── README.md
-│── requirements.txt
-│── docker-compose.yml
-│── Dockerfile
-│── src/
-│   │── main.py
-│   │── config.py
-│   ├── simulator/
-│   │   │── __init__.py
-│   │   │── attack_simulator.py
-│   ├── detection/
-│   │   │── __init__.py
-│   │   │── anomaly_detector.py
-│   ├── dashboard/
-│   │   │── __init__.py
-│   │   │── app.py
-│── data/
-│   │── logs/
-│   │── models/
-│── notebooks/
-│── tests/
-│   │── tes_simulator.py
-│   │── test_detector.py
+Laboratorio defensivo para generar eventos sintéticos de ciberseguridad, detectar
+comportamientos sospechosos y producir alertas explicables.
+
+## Estado
+
+El primer corte vertical incluye:
+
+- escenario sintético de fuerza bruta;
+- detector configurable por umbral y ventana temporal;
+- eventos y alertas inmutables;
+- salida JSON auditable;
+- persistencia local en SQLite;
+- API HTTP y dashboard web;
+- arquitectura SOLID y pruebas unitarias;
+- ejecución local y mediante Docker.
+
+No ejecuta ataques, escaneos ni conexiones contra sistemas reales.
+
+## Inicio rápido
+
+```powershell
+$env:PYTHONPATH = "src"
+python -m cybersimai
+python -m unittest discover -s tests -v
+```
+
+Dashboard:
+
+```powershell
+$env:PYTHONPATH = "src"
+python -m cybersimai serve
+```
+
+Abra `http://127.0.0.1:8080`.
+
+## Documentación
+
+- [Arquitectura](docs/ARCHITECTURE.md)
+- [Manual de desarrollo](docs/DEVELOPMENT.md)
+- [Manual de pruebas](docs/TESTING.md)
+- [Manual de usuario](docs/USER_GUIDE.md)
+- [Modelo de amenazas](docs/THREAT_MODEL.md)
+- [Matriz de controles](docs/SECURITY_CONTROLS.md)
+- [Desarrollo seguro](docs/SECURE_DEVELOPMENT.md)
+- [Ruta para entender la aplicación](docs/LEARNING_PATH.md)
+- [Plan de independencia](docs/INDEPENDENCE_PLAN.md)
+
+## Próximos pasos
+
+API autenticada, persistencia auditable, nuevos escenarios sintéticos, métricas y
+posteriormente una línea base de ML comparable con las reglas existentes.

@@ -1,0 +1,17 @@
+services:
+  cybersimai:
+    build:
+      context: .
+    environment:
+      CYBERSIMAI_FAILED_ATTEMPT_THRESHOLD: "5"
+      CYBERSIMAI_WINDOW_SECONDS: "60"
+      CYBERSIMAI_HOST: "0.0.0.0"
+      CYBERSIMAI_DATABASE_PATH: "/app/data/cybersimai.db"
+    ports:
+      - "8080:8080"
+    volumes:
+      - cybersimai-data:/app/data
+    command: ["python", "-m", "cybersimai", "serve"]
+
+volumes:
+  cybersimai-data:
