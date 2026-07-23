@@ -47,6 +47,14 @@ class SqliteAuditRepository:
                         ON alerts(created_at DESC);
                     CREATE INDEX IF NOT EXISTS idx_events_correlation
                         ON events(correlation_id);
+                    CREATE TABLE IF NOT EXISTS audit_actions (
+                        audit_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                        occurred_at TEXT NOT NULL,
+                        actor TEXT NOT NULL,
+                        role TEXT NOT NULL,
+                        action TEXT NOT NULL,
+                        correlation_id TEXT NOT NULL
+                    );
                     """
                 )
 
@@ -143,6 +151,51 @@ class SqliteAuditRepository:
             event_count = connection.execute("SELECT COUNT(*) FROM events").fetchone()[0]
             alert_count = connection.execute("SELECT COUNT(*) FROM alerts").fetchone()[0]
         return {"events": event_count, "alerts": alert_count}
+
+    def record_action(
+        self,
+        actor: str,
+        role: str,
+        action: str,
+        correlation_id: str,
+    ) -> None:
+        with closing(self._connect()) as connection:
+            with connection:
+                connection.execute(
+                    """
+                    INSERT INTO audit_actions
+                        (occurred_at, actor, role, action, correlation_id)
+                    VALUES (?, ?, ?, ?, ?)
+                    """,
+                    (
+                        datetime.now().astimezone().isoformat(),
+                        actor,
+                        role,
+                        action,
+                        correlation_id,
+                    ),
+                )
+
+    def list_audit_actions(self, limit: int = 100) -> tuple[dict[str, str], ...]:
+        safe_limit = max(1, min(limit, 1000))
+        with closing(self._connect()) as connection:
+            rows = connection.execute(
+                """
+                SELECT occurred_at, actor, role, action, correlation_id
+                FROM audit_actions ORDER BY audit_id DESC LIMIT ?
+                """,
+                (safe_limit,),
+            ).fetchall()
+        return tuple(
+            {
+                "occurred_at": row[0],
+                "actor": row[1],
+                "role": row[2],
+                "action": row[3],
+                "correlation_id": row[4],
+            }
+            for row in rows
+        )
 
     def _connect(self) -> sqlite3.Connection:
         return sqlite3.connect(self._database_path, timeout=10)

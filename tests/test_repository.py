@@ -40,3 +40,9 @@ class SqliteAuditRepositoryTests(unittest.TestCase):
             self.assertEqual({"events": 1, "alerts": 1}, repository.counts())
             self.assertEqual(alert, repository.list_alerts()[0])
             self.assertEqual(event, repository.list_events()[0])
+            repository.record_action(
+                "analyst-one", "analyst", "simulation.executed", str(correlation_id)
+            )
+            audit = repository.list_audit_actions()
+            self.assertEqual("analyst-one", audit[0]["actor"])
+            self.assertEqual("simulation.executed", audit[0]["action"])

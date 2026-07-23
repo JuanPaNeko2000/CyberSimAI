@@ -31,3 +31,12 @@ class AuditRepository(Protocol):
 
     def list_events(self, limit: int = 100) -> Sequence[SecurityEvent]:
         """Devuelve los eventos recientes para análisis y aprendizaje."""
+
+    def record_action(
+        self,
+        actor: str,
+        role: str,
+        action: str,
+        correlation_id: str,
+    ) -> None:
+        """Registra quién realizó una acción sensible."""

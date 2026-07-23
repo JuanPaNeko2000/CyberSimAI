@@ -15,7 +15,8 @@ legislación y alcance del SGSI de la organización.
 | Mínimo privilegio | ISO 27001 A.8.2; CIS 6 | Contenedor sin usuario root | `Dockerfile` | Parcial |
 | Gestión de configuración | ISO 27001 A.8.9; CIS 4 | Variables validadas y ejemplo sin secretos | `config.py`, `.env.example` | Parcial |
 | Continuidad y recuperación | ISO 27001 A.8.13/8.14; CIS 11 | Aún no implementado | — | Pendiente |
-| Identidad y acceso | ISO 27001 A.5.15–5.18; CIS 5/6 | Aún no implementado | — | Bloqueante |
+| Identidad y acceso | ISO 27001 A.5.15–5.18; CIS 5/6 | Claves opacas, roles y autorización | código y pruebas RBAC | Parcial |
+| Responsabilidad de acciones | ISO 27001 A.8.15; CIS 8 | Actor, rol, acción y correlación | `audit_actions` | Parcial |
 | Vulnerabilidades | ISO 27001 A.8.8; CIS 7 | Pruebas actuales; falta SCA/SAST/DAST | pruebas | Parcial |
 | Respuesta a incidentes | ISO 27001 A.5.24–5.28; CIS 17 | Aún no implementado | — | Pendiente |
 

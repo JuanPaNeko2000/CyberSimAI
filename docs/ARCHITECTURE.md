@@ -14,6 +14,7 @@ red ni ejecuta cargas ofensivas.
 - `presentation`: serialización de resultados.
 - `infrastructure`: persistencia SQLite intercambiable.
 - `web`: adaptador HTTP y dashboard local.
+- `security`: autenticación, autorización y control de abuso.
 - `application`: casos de uso y coordinación.
 - `__main__`: raíz de composición y configuración concreta.
 
@@ -26,6 +27,12 @@ red ni ejecuta cargas ofensivas.
    sustituir a los adaptadores actuales.
 4. **Segregación de interfaces:** cada contrato expone una sola operación cohesionada.
 5. **Inversión de dependencias:** `RunSimulation` depende de abstracciones del dominio.
+
+## Identidad
+
+Los roles y permisos pertenecen al dominio. El mecanismo de clave API pertenece a seguridad
+y el adaptador HTTP solamente solicita autenticación y autorización. Las ejecuciones
+auditadas reciben el actor ya autenticado y conservan su nombre, rol, acción y correlación.
 
 ## Límites de seguridad
 

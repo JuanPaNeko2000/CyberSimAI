@@ -31,13 +31,14 @@ la base SQLite. Se revisará cada vez que cambien límites de confianza o fuente
 | Inyección SQL | Corrupción o extracción | Consultas parametrizadas | SAST continuo |
 | Manipulación de configuración | Detector debilitado | Validación al iniciar | Secret manager y control de cambios |
 | Dependencia comprometida | Ejecución de código | Núcleo sin dependencias externas | SBOM, firmas y escaneo de imágenes |
-| Repudio de ejecución | Falta de atribución | Correlación y evidencia | Identidad, actor y log inmutable |
+| Repudio de ejecución | Falta de atribución | Actor, rol, acción y correlación | Identidad corporativa y log inmutable |
+| Robo de clave API | Acceso no autorizado | Clave solo en memoria y hash | Secret manager, OIDC, MFA y TLS |
 
 ## Decisión de exposición
 
-**Estado actual: solo laboratorio local.** No debe enlazarse a `0.0.0.0` fuera de un
-contenedor aislado hasta implementar autenticación, autorización, TLS, gestión de secretos,
-registro del actor, respaldos, retención y monitoreo.
+**Estado actual: solo laboratorio local.** Ya existen autenticación básica, RBAC y registro
+del actor, pero no debe enlazarse a `0.0.0.0` fuera de un contenedor aislado hasta implementar
+OIDC/MFA, TLS, gestión de secretos, log inmutable, respaldos, retención y monitoreo.
 
 ## Uso seguro
 

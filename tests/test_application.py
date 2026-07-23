@@ -31,6 +31,9 @@ class StubRepository:
     def list_events(self, limit=100):
         return ()
 
+    def record_action(self, actor, role, action, correlation_id):
+        self.action = (actor, role, action, correlation_id)
+
 
 class RunSimulationTests(unittest.TestCase):
     def test_orchestrates_collaborators(self) -> None:
@@ -47,3 +50,4 @@ class RunSimulationTests(unittest.TestCase):
 
         self.assertEqual(("alert",), alerts)
         self.assertEqual((("event",), ("alert",)), repository.saved)
+        self.assertEqual("simulation.executed", repository.action[2])

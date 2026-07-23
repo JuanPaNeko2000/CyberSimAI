@@ -15,6 +15,8 @@ python -m unittest discover -s tests -v
 - Simuladores: datos deterministas y seguros.
 - Detectores: casos positivos, negativos y límites de ventana.
 - Aplicación: colaboración entre interfaces mediante dobles de prueba.
+- Identidad: credenciales válidas e inválidas y permisos por rol.
+- Auditoría: persistencia del actor y acción sensible.
 
 Cada defecto corregido debe incorporar primero una prueba de regresión. Las integraciones
 futuras con bases de datos o colas deben probarse aparte de las pruebas unitarias.

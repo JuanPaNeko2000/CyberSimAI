@@ -29,9 +29,17 @@ DASHBOARD_HTML = """<!doctype html>
   </style>
 </head>
 <body><main>
-  <header><div><div class="tag">LABORATORIO DEFENSIVO // ESTADO LOCAL</div>
+  <header><div><div class="tag">LABORATORIO DEFENSIVO // ACCESO CONTROLADO</div>
     <h1>CyberSimAI</h1><p class="muted">Detección explicable y evidencia auditable</p></div>
     <button id="simulate">Ejecutar simulación segura</button></header>
+  <div class="card" style="margin:20px 0">
+    <label for="api-key" class="muted">Clave de acceso temporal</label>
+    <div style="display:flex;gap:10px;margin-top:8px">
+      <input id="api-key" type="password" autocomplete="off" style="flex:1;padding:11px"
+        placeholder="Copie la clave mostrada en la terminal">
+      <button id="connect" type="button">Conectar</button>
+    </div>
+  </div>
   <div id="status"></div>
   <section class="grid">
     <div class="card"><span class="muted">Eventos almacenados</span><div class="metric" id="events">—</div></div>
@@ -50,9 +58,13 @@ DASHBOARD_HTML = """<!doctype html>
       <tbody id="event-rows"></tbody></table></div></section>
 </main><script>
 const button=document.querySelector('#simulate'), status=document.querySelector('#status');
+let apiKey='';
+const headers=()=>({'Authorization':`Bearer ${apiKey}`});
 async function refresh(){
-  const [summary,alerts,events]=await Promise.all([fetch('/api/summary').then(r=>r.json()),
-    fetch('/api/alerts').then(r=>r.json()),fetch('/api/events').then(r=>r.json())]);
+  const [summary,alerts,events]=await Promise.all([
+    fetch('/api/summary',{headers:headers()}).then(r=>{if(!r.ok)throw Error();return r.json()}),
+    fetch('/api/alerts',{headers:headers()}).then(r=>r.json()),
+    fetch('/api/events',{headers:headers()}).then(r=>r.json())]);
   document.querySelector('#events').textContent=summary.events;
   document.querySelector('#alerts').textContent=summary.alerts;
   document.querySelector('#rows').innerHTML=alerts.length?alerts.map(a=>`<tr>
@@ -66,9 +78,14 @@ async function refresh(){
     </tr>`).join(''):'<tr><td colspan="5" class="muted">Sin eventos.</td></tr>';
 }
 button.onclick=async()=>{button.disabled=true;status.textContent='Generando y analizando eventos…';
-  try { const r=await fetch('/api/simulations',{method:'POST'}); if(!r.ok)throw Error();
+  try { const r=await fetch('/api/simulations',{method:'POST',headers:headers()}); if(!r.ok)throw Error();
     const data=await r.json();status.textContent=`Ejecución terminada: ${data.alerts_created} alerta(s).`;
     await refresh(); } catch {status.textContent='No fue posible ejecutar la simulación.'}
   finally {button.disabled=false}};
-refresh().catch(()=>status.textContent='No fue posible cargar el estado.');
+document.querySelector('#connect').onclick=()=>{
+  apiKey=document.querySelector('#api-key').value;
+  refresh().then(()=>status.textContent='Identidad validada.')
+    .catch(()=>status.textContent='Clave inválida o sin permisos.');
+};
+status.textContent='Ingrese la clave temporal mostrada en la terminal.';
 </script></body></html>"""

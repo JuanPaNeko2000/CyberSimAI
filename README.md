@@ -13,6 +13,7 @@ El primer corte vertical incluye:
 - salida JSON auditable;
 - persistencia local en SQLite;
 - API HTTP y dashboard web;
+- autenticación por clave temporal, roles y auditoría del actor;
 - arquitectura SOLID y pruebas unitarias;
 - ejecución local y mediante Docker.
 
@@ -46,6 +47,7 @@ Abra `http://127.0.0.1:8080`.
 - [Desarrollo seguro](docs/SECURE_DEVELOPMENT.md)
 - [Ruta para entender la aplicación](docs/LEARNING_PATH.md)
 - [Plan de independencia](docs/INDEPENDENCE_PLAN.md)
+- [Identidad y control de acceso](docs/ACCESS_CONTROL.md)
 
 ## Próximos pasos
 

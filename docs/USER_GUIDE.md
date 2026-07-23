@@ -29,15 +29,20 @@ python -m cybersimai serve
 Abra `http://127.0.0.1:8080` y pulse **Ejecutar simulación segura**. Los eventos y
 alertas quedan almacenados en `data/cybersimai.db`.
 
+Al iniciar, la terminal muestra una clave administrativa temporal. Cópiela en el campo
+**Clave de acceso temporal** y pulse **Conectar**. La clave no se guarda en el navegador.
+
 Endpoints disponibles para laboratorio:
 
 - `GET /health`
 - `GET /api/summary`
 - `GET /api/alerts`
 - `GET /api/events`
+- `GET /api/audit`
 - `POST /api/simulations`
 
-La API todavía no tiene autenticación y solo debe enlazarse a `127.0.0.1`.
+La API tiene autenticación de laboratorio y RBAC, pero todavía debe enlazarse únicamente
+a `127.0.0.1` porque no cuenta con TLS, MFA ni proveedor corporativo de identidad.
 
 ## Docker
 

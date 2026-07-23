@@ -62,6 +62,17 @@ las conexiones se cierran y el dominio no importa SQLite.
 Lea `web/server.py`, `security/rate_limiter.py` y `THREAT_MODEL.md`. Identifique qué
 controles son de laboratorio y cuáles faltan antes de producción.
 
+## Etapa 8: autenticación y autorización
+
+Lea `domain/identity.py` y `security/authentication.py`.
+
+- Autenticación responde: ¿quién presenta una credencial válida?
+- Autorización responde: ¿qué puede hacer ese actor?
+- Auditoría responde: ¿quién hizo qué y con qué correlación?
+
+Ejecute `tests/test_authentication.py` y explique por qué un auditor puede consultar pero
+no ejecutar una simulación.
+
 ## Práctica final
 
 Implemente primero en una rama un escenario `LoginNormalScenario` que no produzca alerta.

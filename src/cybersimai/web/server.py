@@ -6,9 +6,14 @@ import json
 from typing import Callable
 
 from cybersimai.application import RunAuditedSimulation
+from cybersimai.domain.identity import Permission, Principal
 from cybersimai.infrastructure import SqliteAuditRepository
 from cybersimai.presentation import JsonAlertPresenter, JsonEventPresenter
-from cybersimai.security import FixedWindowRateLimiter
+from cybersimai.security import (
+    ApiKeyAuthenticator,
+    AuthorizationPolicy,
+    FixedWindowRateLimiter,
+)
 from cybersimai.web.dashboard import DASHBOARD_HTML
 
 
@@ -18,13 +23,15 @@ class CyberSimServer:
         host: str,
         port: int,
         repository: SqliteAuditRepository,
-        use_case_factory: Callable[[], RunAuditedSimulation],
+        use_case_factory: Callable[[Principal], RunAuditedSimulation],
+        authenticator: ApiKeyAuthenticator,
         simulations_per_minute: int = 10,
     ) -> None:
         self._host = host
         self._port = port
         self._repository = repository
         self._use_case_factory = use_case_factory
+        self._authenticator = authenticator
         self._simulations_per_minute = simulations_per_minute
 
     def serve_forever(self) -> None:
@@ -32,6 +39,8 @@ class CyberSimServer:
         use_case_factory = self._use_case_factory
         limiter = FixedWindowRateLimiter(self._simulations_per_minute)
         allowed_origin = f"http://{self._host}:{self._port}"
+        authenticator = self._authenticator
+        authorization = AuthorizationPolicy()
 
         class RequestHandler(BaseHTTPRequestHandler):
             def do_GET(self) -> None:
@@ -40,19 +49,36 @@ class CyberSimServer:
                 elif self.path == "/health":
                     self._json({"status": "ok"})
                 elif self.path == "/api/summary":
+                    if not self._require(Permission.VIEW_SECURITY_DATA):
+                        return
                     self._json(repository.counts())
                 elif self.path == "/api/alerts":
+                    if not self._require(Permission.VIEW_SECURITY_DATA):
+                        return
                     payload = JsonAlertPresenter().present(repository.list_alerts())
                     self._send(payload, "application/json")
                 elif self.path == "/api/events":
+                    if not self._require(Permission.VIEW_SECURITY_DATA):
+                        return
                     payload = JsonEventPresenter().present(repository.list_events())
                     self._send(payload, "application/json")
+                elif self.path == "/api/audit":
+                    if not self._require(Permission.VIEW_SECURITY_DATA):
+                        return
+                    self._json(repository.list_audit_actions())
                 else:
                     self._json({"error": "not_found"}, HTTPStatus.NOT_FOUND)
 
             def do_POST(self) -> None:
                 if self.path != "/api/simulations":
                     self._json({"error": "not_found"}, HTTPStatus.NOT_FOUND)
+                    return
+                principal = self._principal()
+                if principal is None:
+                    self._json({"error": "authentication_required"}, HTTPStatus.UNAUTHORIZED)
+                    return
+                if not authorization.allows(principal, Permission.RUN_SIMULATION):
+                    self._json({"error": "forbidden"}, HTTPStatus.FORBIDDEN)
                     return
                 origin = self.headers.get("Origin")
                 if origin is not None and origin != allowed_origin:
@@ -64,11 +90,30 @@ class CyberSimServer:
                         HTTPStatus.TOO_MANY_REQUESTS,
                     )
                     return
-                alerts = use_case_factory().execute()
+                alerts = use_case_factory(principal).execute()
                 self._json(
                     {"status": "completed", "alerts_created": len(alerts)},
                     HTTPStatus.CREATED,
                 )
+
+            def _principal(self) -> Principal | None:
+                header = self.headers.get("Authorization", "")
+                prefix = "Bearer "
+                if not header.startswith(prefix):
+                    return None
+                return authenticator.authenticate(header[len(prefix) :])
+
+            def _require(self, permission: Permission) -> bool:
+                principal = self._principal()
+                if principal is None:
+                    self._json(
+                        {"error": "authentication_required"}, HTTPStatus.UNAUTHORIZED
+                    )
+                    return False
+                if not authorization.allows(principal, permission):
+                    self._json({"error": "forbidden"}, HTTPStatus.FORBIDDEN)
+                    return False
+                return True
 
             def log_message(self, format: str, *args: object) -> None:
                 return
