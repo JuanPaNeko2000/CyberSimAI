@@ -48,6 +48,9 @@ Abra `http://127.0.0.1:8080`.
 - [Ruta para entender la aplicación](docs/LEARNING_PATH.md)
 - [Plan de independencia](docs/INDEPENDENCE_PLAN.md)
 - [Identidad y control de acceso](docs/ACCESS_CONTROL.md)
+- [Gobierno de GitHub](docs/GITHUB_GOVERNANCE.md)
+- [Política de seguridad](SECURITY.md)
+- [Guía de contribución](CONTRIBUTING.md)
 
 ## Próximos pasos
 
