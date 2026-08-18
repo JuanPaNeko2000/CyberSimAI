@@ -33,6 +33,16 @@ alertas quedan almacenados en `data/cybersimai.db`.
 Al iniciar, la terminal muestra una clave administrativa temporal. Cópiela en el campo
 **Clave de acceso temporal** y pulse **Conectar**. La clave no se guarda en el navegador.
 
+El centro de operaciones presenta cuatro indicadores: eventos analizados, alertas activas,
+riesgo promedio y estado del motor. La gráfica de severidad facilita la priorización inicial.
+Use el buscador o el filtro de severidad para reducir la bandeja de investigación y pulse
+**Investigar** para consultar la explicación, versión del detector e identificadores de la
+evidencia. Estos datos ayudan al análisis, pero no sustituyen la validación humana.
+
+Los estilos y el código del dashboard se sirven desde el mismo proceso. No se descargan
+fuentes, bibliotecas ni scripts de terceros. Los valores recibidos por la API se insertan como
+texto, y la política de seguridad de contenido bloquea scripts o estilos no autorizados.
+
 Endpoints disponibles para laboratorio:
 
 - `GET /health`

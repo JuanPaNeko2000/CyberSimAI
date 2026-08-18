@@ -15,6 +15,7 @@ from cybersimai.security import (
     FixedWindowRateLimiter,
 )
 from cybersimai.web.dashboard import DASHBOARD_HTML
+from cybersimai.web.dashboard_assets import DASHBOARD_CSS, DASHBOARD_JS
 
 
 class CyberSimServer:
@@ -46,6 +47,10 @@ class CyberSimServer:
             def do_GET(self) -> None:
                 if self.path == "/":
                     self._send(DASHBOARD_HTML, "text/html; charset=utf-8")
+                elif self.path == "/assets/dashboard.css":
+                    self._send(DASHBOARD_CSS, "text/css; charset=utf-8")
+                elif self.path == "/assets/dashboard.js":
+                    self._send(DASHBOARD_JS, "text/javascript; charset=utf-8")
                 elif self.path == "/health":
                     self._json({"status": "ok"})
                 elif self.path == "/api/summary":
@@ -140,9 +145,9 @@ class CyberSimServer:
                 self.send_header("Referrer-Policy", "no-referrer")
                 self.send_header(
                     "Content-Security-Policy",
-                    "default-src 'self'; style-src 'unsafe-inline'; "
-                    "script-src 'unsafe-inline'; object-src 'none'; "
-                    "base-uri 'none'; frame-ancestors 'none'",
+                    "default-src 'none'; style-src 'self'; script-src 'self'; "
+                    "connect-src 'self'; img-src 'self' data:; object-src 'none'; "
+                    "base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
                 )
                 self.send_header("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
                 self.send_header("Cache-Control", "no-store")
