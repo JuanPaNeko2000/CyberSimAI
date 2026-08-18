@@ -4,6 +4,7 @@ from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 from typing import Callable
+from urllib.parse import urlsplit
 
 from cybersimai.application import RunAuditedSimulation
 from cybersimai.domain.identity import Permission, Principal
@@ -15,6 +16,7 @@ from cybersimai.security import (
     FixedWindowRateLimiter,
 )
 from cybersimai.web.dashboard import DASHBOARD_HTML
+from cybersimai.web.dashboard_assets import DASHBOARD_CSS, DASHBOARD_JS
 
 
 class CyberSimServer:
@@ -38,31 +40,38 @@ class CyberSimServer:
         repository = self._repository
         use_case_factory = self._use_case_factory
         limiter = FixedWindowRateLimiter(self._simulations_per_minute)
-        allowed_origin = f"http://{self._host}:{self._port}"
         authenticator = self._authenticator
         authorization = AuthorizationPolicy()
 
         class RequestHandler(BaseHTTPRequestHandler):
+            server_version = "CyberSimAI"
+            sys_version = ""
+
             def do_GET(self) -> None:
-                if self.path == "/":
+                path = urlsplit(self.path).path
+                if path == "/":
                     self._send(DASHBOARD_HTML, "text/html; charset=utf-8")
-                elif self.path == "/health":
+                elif path == "/assets/dashboard.css":
+                    self._send(DASHBOARD_CSS, "text/css; charset=utf-8")
+                elif path == "/assets/dashboard.js":
+                    self._send(DASHBOARD_JS, "text/javascript; charset=utf-8")
+                elif path == "/health":
                     self._json({"status": "ok"})
-                elif self.path == "/api/summary":
+                elif path == "/api/summary":
                     if not self._require(Permission.VIEW_SECURITY_DATA):
                         return
                     self._json(repository.counts())
-                elif self.path == "/api/alerts":
+                elif path == "/api/alerts":
                     if not self._require(Permission.VIEW_SECURITY_DATA):
                         return
                     payload = JsonAlertPresenter().present(repository.list_alerts())
                     self._send(payload, "application/json")
-                elif self.path == "/api/events":
+                elif path == "/api/events":
                     if not self._require(Permission.VIEW_SECURITY_DATA):
                         return
                     payload = JsonEventPresenter().present(repository.list_events())
                     self._send(payload, "application/json")
-                elif self.path == "/api/audit":
+                elif path == "/api/audit":
                     if not self._require(Permission.VIEW_SECURITY_DATA):
                         return
                     self._json(repository.list_audit_actions())
@@ -70,8 +79,13 @@ class CyberSimServer:
                     self._json({"error": "not_found"}, HTTPStatus.NOT_FOUND)
 
             def do_POST(self) -> None:
-                if self.path != "/api/simulations":
+                path = urlsplit(self.path).path
+                if path != "/api/simulations":
                     self._json({"error": "not_found"}, HTTPStatus.NOT_FOUND)
+                    return
+                content_length = int(self.headers.get("Content-Length", "0"))
+                if content_length > 0:
+                    self._json({"error": "request_body_not_allowed"}, HTTPStatus.BAD_REQUEST)
                     return
                 principal = self._principal()
                 if principal is None:
@@ -81,7 +95,8 @@ class CyberSimServer:
                     self._json({"error": "forbidden"}, HTTPStatus.FORBIDDEN)
                     return
                 origin = self.headers.get("Origin")
-                if origin is not None and origin != allowed_origin:
+                expected_origin = f"http://{self.headers.get('Host', '')}"
+                if origin is not None and origin != expected_origin:
                     self._json({"error": "origin_not_allowed"}, HTTPStatus.FORBIDDEN)
                     return
                 if not limiter.allow(self.client_address[0]):
@@ -118,6 +133,9 @@ class CyberSimServer:
             def log_message(self, format: str, *args: object) -> None:
                 return
 
+            def version_string(self) -> str:
+                return "CyberSimAI"
+
             def _json(
                 self, value: object, status: HTTPStatus = HTTPStatus.OK
             ) -> None:
@@ -138,11 +156,13 @@ class CyberSimServer:
                 self.send_header("X-Content-Type-Options", "nosniff")
                 self.send_header("X-Frame-Options", "DENY")
                 self.send_header("Referrer-Policy", "no-referrer")
+                self.send_header("Cross-Origin-Resource-Policy", "same-origin")
+                self.send_header("X-Permitted-Cross-Domain-Policies", "none")
                 self.send_header(
                     "Content-Security-Policy",
-                    "default-src 'self'; style-src 'unsafe-inline'; "
-                    "script-src 'unsafe-inline'; object-src 'none'; "
-                    "base-uri 'none'; frame-ancestors 'none'",
+                    "default-src 'none'; style-src 'self'; script-src 'self'; "
+                    "connect-src 'self'; img-src 'self'; object-src 'none'; "
+                    "base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
                 )
                 self.send_header("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
                 self.send_header("Cache-Control", "no-store")
