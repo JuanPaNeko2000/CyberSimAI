@@ -1,0 +1,24 @@
+name: Propuesta de mejora
+description: Proponer una capacidad defensiva o de ingeniería.
+title: "[Mejora]: "
+labels: [enhancement, triage]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problema que resuelve
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Propuesta
+    validations:
+      required: true
+  - type: textarea
+    id: security
+    attributes:
+      label: Riesgos y límites de seguridad
+      description: Indique datos, permisos, red o escenarios afectados.
+    validations:
+      required: true

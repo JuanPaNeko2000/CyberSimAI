@@ -13,3 +13,6 @@ data/logs/*
 data/models/*
 !data/logs/.gitkeep
 !data/models/.gitkeep
+data/*.db
+data/*.db-*
+data/*.log

@@ -1,0 +1,33 @@
+name: Reporte de defecto
+description: Informar un comportamiento reproducible sin incluir datos sensibles.
+title: "[Bug]: "
+labels: [bug, triage]
+body:
+  - type: markdown
+    attributes:
+      value: No publique secretos, credenciales, IP privadas reales ni datos de clientes.
+  - type: textarea
+    id: description
+    attributes:
+      label: Descripción
+      description: ¿Qué ocurrió y cuál era el resultado esperado?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Pasos para reproducir
+      description: Use exclusivamente datos sintéticos o sanitizados.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versión o commit
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidencia sanitizada
+      description: Logs o mensajes sin información sensible.
