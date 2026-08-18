@@ -10,6 +10,8 @@
 6. Las alertas deben ser explicables y conservar evidencia y versión.
 7. Una dependencia nueva requiere justificación, versión fijada y análisis de vulnerabilidad.
 8. Los fallos no deben revelar rutas, secretos, consultas o trazas al cliente.
+9. Los datos de API se insertan en la interfaz mediante `textContent`, no `innerHTML`.
+10. Una excepción a la CSP requiere modelo de amenaza, justificación y prueba.
 
 ## Revisión antes de integrar
 

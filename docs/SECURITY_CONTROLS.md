@@ -12,6 +12,9 @@ legislación y alcance del SGSI de la organización.
 | Seguridad de red | ISO 27001 A.8.20; CIS 12/13 | Servicio enlazado a loopback | configuración `host` | Laboratorio |
 | Prevención de abuso | OWASP API Security | Límite de simulaciones por IP | `rate_limiter.py` | Implementado |
 | Seguridad del navegador | OWASP ASVS | CSP, anti-frame, no-sniff, no-referrer | respuestas HTTP | Implementado |
+| Prevención de XSS | OWASP ASVS | CSP sin código inline y renderizado con `textContent` | dashboard y prueba | Implementado |
+| Divulgación de plataforma | OWASP ASVS | Cabecera Server sin versión de Python | servidor HTTP | Implementado |
+| Concurrencia del límite | CIS 16; OWASP API Security | Exclusión mutua al contar solicitudes | prueba concurrente | Implementado |
 | Mínimo privilegio | ISO 27001 A.8.2; CIS 6 | Contenedor sin usuario root | `Dockerfile` | Parcial |
 | Gestión de configuración | ISO 27001 A.8.9; CIS 4 | Variables validadas y ejemplo sin secretos | `config.py`, `.env.example` | Parcial |
 | Continuidad y recuperación | ISO 27001 A.8.13/8.14; CIS 11 | Aún no implementado | — | Pendiente |

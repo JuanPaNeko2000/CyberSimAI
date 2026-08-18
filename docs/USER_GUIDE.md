@@ -32,6 +32,15 @@ alertas quedan almacenados en `data/cybersimai.db`.
 Al iniciar, la terminal muestra una clave administrativa temporal. Cópiela en el campo
 **Clave de acceso temporal** y pulse **Conectar**. La clave no se guarda en el navegador.
 
+La consola tiene tres vistas:
+
+- **Alertas:** conclusiones, severidad, riesgo y detector.
+- **Eventos:** evidencia sin interpretar recibida por el motor.
+- **Auditoría:** actor, rol, acción y correlación de cada ejecución.
+
+Las métricas superiores resumen eventos, alertas y el riesgo más reciente. La interfaz
+inserta los datos como texto, nunca como HTML proveniente de la API.
+
 Endpoints disponibles para laboratorio:
 
 - `GET /health`

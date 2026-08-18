@@ -34,6 +34,13 @@ Los roles y permisos pertenecen al dominio. El mecanismo de clave API pertenece 
 y el adaptador HTTP solamente solicita autenticación y autorización. Las ejecuciones
 auditadas reciben el actor ya autenticado y conservan su nombre, rol, acción y correlación.
 
+## Seguridad de la interfaz
+
+El documento HTML, la hoja de estilos y JavaScript se sirven como recursos separados. Esto
+permite una política CSP que solo acepta recursos del mismo origen y elimina
+`unsafe-inline`. Las tablas se construyen con nodos DOM y `textContent`; ningún dato de
+eventos, alertas o auditoría se interpreta como marcado HTML.
+
 ## Límites de seguridad
 
 - Solo datos sintéticos o previamente anonimizados.

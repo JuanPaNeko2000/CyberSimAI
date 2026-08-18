@@ -28,8 +28,10 @@ la base SQLite. Se revisará cada vez que cambien límites de confianza o fuente
 | Solicitud desde sitio malicioso | Simulación no intencionada | Validación de `Origin` | CSRF token y sesión |
 | Lectura o alteración de SQLite | Pérdida de integridad | Enlace solo local y permisos del SO | PostgreSQL, cifrado y RBAC |
 | Clickjacking | Acciones engañosas | `X-Frame-Options` y CSP | Pruebas DAST |
+| XSS almacenado | Ejecución en el navegador por datos manipulados | `textContent` y CSP sin inline | SAST/DAST continuo |
 | Inyección SQL | Corrupción o extracción | Consultas parametrizadas | SAST continuo |
 | Manipulación de configuración | Detector debilitado | Validación al iniciar | Secret manager y control de cambios |
+| Condición de carrera en cuotas | Evasión del límite bajo concurrencia | Bloqueo del contador y prueba paralela | Límite distribuido al escalar |
 | Dependencia comprometida | Ejecución de código | Núcleo sin dependencias externas | SBOM, firmas y escaneo de imágenes |
 | Repudio de ejecución | Falta de atribución | Actor, rol, acción y correlación | Identidad corporativa y log inmutable |
 | Robo de clave API | Acceso no autorizado | Clave solo en memoria y hash | Secret manager, OIDC, MFA y TLS |
