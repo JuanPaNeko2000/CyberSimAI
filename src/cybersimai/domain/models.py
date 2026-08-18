@@ -12,6 +12,7 @@ from uuid import UUID
 class EventType(StrEnum):
     LOGIN_SUCCESS = "login_success"
     LOGIN_FAILURE = "login_failure"
+    CONNECTION_ATTEMPT = "connection_attempt"
 
 
 class Severity(StrEnum):

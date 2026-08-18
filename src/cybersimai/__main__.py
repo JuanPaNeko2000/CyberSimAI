@@ -7,12 +7,17 @@ import secrets
 
 from cybersimai.application import RunAuditedSimulation, RunSimulation
 from cybersimai.config import Settings
-from cybersimai.detection import BruteForceDetector
+from cybersimai.detection import BruteForceDetector, CompositeDetector, PortScanDetector
 from cybersimai.domain.identity import Principal, Role
 from cybersimai.infrastructure import SqliteAuditRepository
 from cybersimai.presentation import JsonAlertPresenter
 from cybersimai.security import ApiCredential, ApiKeyAuthenticator
-from cybersimai.simulator import BruteForceScenario
+from cybersimai.simulator import (
+    BruteForceScenario,
+    NormalLoginScenario,
+    PortScanScenario,
+    ScenarioSuite,
+)
 from cybersimai.web import CyberSimServer
 
 
@@ -23,9 +28,24 @@ def main() -> None:
     )
     arguments = parser.parse_args()
     settings = Settings.from_environment()
-    detector = BruteForceDetector(
-        threshold=settings.failed_attempt_threshold,
-        window=timedelta(seconds=settings.window_seconds),
+    detector = CompositeDetector(
+        (
+            BruteForceDetector(
+                threshold=settings.failed_attempt_threshold,
+                window=timedelta(seconds=settings.window_seconds),
+            ),
+            PortScanDetector(
+                unique_port_threshold=settings.port_scan_threshold,
+                window=timedelta(seconds=settings.window_seconds),
+            ),
+        )
+    )
+    simulator = ScenarioSuite(
+        (
+            NormalLoginScenario(),
+            BruteForceScenario(attempts=settings.failed_attempt_threshold + 1),
+            PortScanScenario(),
+        )
     )
 
     if arguments.command == "serve":
@@ -41,9 +61,7 @@ def main() -> None:
             settings.port,
             repository,
             lambda principal: RunAuditedSimulation(
-                simulator=BruteForceScenario(
-                    attempts=settings.failed_attempt_threshold + 1
-                ),
+                simulator=simulator,
                 detector=detector,
                 repository=repository,
                 actor=principal.username,
@@ -59,7 +77,7 @@ def main() -> None:
         return
 
     use_case = RunSimulation(
-        simulator=BruteForceScenario(attempts=settings.failed_attempt_threshold + 1),
+        simulator=simulator,
         detector=detector,
         presenter=JsonAlertPresenter(),
     )

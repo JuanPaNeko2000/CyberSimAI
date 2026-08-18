@@ -7,6 +7,7 @@ Configure opcionalmente:
 ```powershell
 $env:CYBERSIMAI_FAILED_ATTEMPT_THRESHOLD = "5"
 $env:CYBERSIMAI_WINDOW_SECONDS = "60"
+$env:CYBERSIMAI_PORT_SCAN_THRESHOLD = "8"
 ```
 
 Ejecute:
@@ -55,3 +56,8 @@ docker compose up --build
 Una alerta indica que el número configurado de fallos de autenticación procedentes de la
 misma IP y dirigidos al mismo servicio ocurrió dentro de la ventana establecida. Es una
 señal para investigación, no una confirmación automática de incidente.
+
+La demostración también genera conexiones sintéticas hacia puertos diferentes. El detector
+alerta cuando la misma IP alcanza el umbral de puertos únicos dentro de la ventana. Repetir
+un solo puerto no incrementa ese conteo. Un inicio de sesión normal se incluye para comprobar
+que los detectores no alertan por cualquier actividad.

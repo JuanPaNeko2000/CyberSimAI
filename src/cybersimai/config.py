@@ -13,6 +13,7 @@ class Settings:
     host: str = "127.0.0.1"
     port: int = 8080
     simulations_per_minute: int = 10
+    port_scan_threshold: int = 8
 
     def __post_init__(self) -> None:
         if self.failed_attempt_threshold < 2:
@@ -25,6 +26,8 @@ class Settings:
             raise ValueError("port debe estar entre 1 y 65535")
         if self.simulations_per_minute < 1:
             raise ValueError("simulations_per_minute debe ser positivo")
+        if self.port_scan_threshold < 2:
+            raise ValueError("port_scan_threshold debe ser al menos 2")
 
     @classmethod
     def from_environment(cls, environment: Mapping[str, str] | None = None) -> "Settings":
@@ -41,5 +44,8 @@ class Settings:
             port=int(values.get("CYBERSIMAI_PORT", "8080")),
             simulations_per_minute=int(
                 values.get("CYBERSIMAI_SIMULATIONS_PER_MINUTE", "10")
+            ),
+            port_scan_threshold=int(
+                values.get("CYBERSIMAI_PORT_SCAN_THRESHOLD", "8")
             ),
         )

@@ -47,3 +47,13 @@ auditadas reciben el actor ya autenticado y conservan su nombre, rol, acción y 
 Agregar un repositorio de eventos, API autenticada y bitácora inmutable mediante nuevos
 puertos. La persistencia local y la API de laboratorio ya están implementadas; antes de
 exponerlas en una red corporativa se debe incorporar autenticación y autorización.
+
+## Composición de escenarios y detectores
+
+`ScenarioSuite` combina generadores que cumplen `EventSimulator`. `CompositeDetector`
+materializa los eventos una vez y los entrega a cada implementación de `ThreatDetector`.
+Agregar una detección nueva no exige modificar las existentes ni el caso de uso.
+
+La suite actual genera actividad normal, fallos de autenticación y conexiones a múltiples
+puertos. La actividad normal actúa como control negativo: debe atravesar el sistema sin
+producir alerta.

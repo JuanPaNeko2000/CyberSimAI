@@ -77,3 +77,17 @@ no ejecutar una simulación.
 
 Implemente primero en una rama un escenario `LoginNormalScenario` que no produzca alerta.
 Debe agregar pruebas antes de conectarlo al dashboard. No añada capacidades ofensivas.
+
+## Etapa 9: múltiples detectores
+
+Lea `simulator/suite.py` y `detection/composite.py`. Después compare
+`detection/brute_force.py` con `detection/port_scan.py`.
+
+Preguntas:
+
+- ¿Por qué se cuentan puertos únicos en lugar de eventos totales?
+- ¿Por qué la actividad normal es una prueba de seguridad?
+- ¿Cómo se agrega un detector sin modificar los demás?
+
+Ejecute `tests/test_composition.py` y verifique que tres escenarios producen exactamente
+dos alertas.
