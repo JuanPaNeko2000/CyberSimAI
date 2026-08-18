@@ -8,7 +8,10 @@ comportamientos sospechosos y producir alertas explicables.
 El primer corte vertical incluye:
 
 - escenario sintético de fuerza bruta;
+- escenario sintético de conexiones a múltiples puertos;
+- actividad normal para verificar falsos positivos;
 - detector configurable por umbral y ventana temporal;
+- composición de detectores independientes;
 - eventos y alertas inmutables;
 - salida JSON auditable;
 - persistencia local en SQLite;

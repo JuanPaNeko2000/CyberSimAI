@@ -45,3 +45,7 @@ OIDC/MFA, TLS, gestión de secretos, log inmutable, respaldos, retención y moni
 Solo se permiten eventos sintéticos o datos autorizados y anonimizados. Un nuevo escenario
 debe pasar revisión para confirmar que no contiene capacidades de explotación, persistencia,
 evasión o movimiento lateral contra activos reales.
+
+El escenario de puertos solamente crea objetos `SecurityEvent` en memoria. No abre sockets,
+no resuelve dominios y no transmite paquetes. Convertirlo en un escáner de red queda fuera
+del alcance seguro del proyecto.
