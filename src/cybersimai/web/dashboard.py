@@ -1,91 +1,47 @@
-"""Dashboard autocontenido, sin dependencias de frontend."""
+"""Documento HTML del centro de operaciones defensivas."""
 
 DASHBOARD_HTML = """<!doctype html>
 <html lang="es">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CyberSimAI | Centro de detección</title>
-  <style>
-    :root { color-scheme: dark; --bg:#07111f; --card:#101e31; --line:#243750;
-      --text:#e8f0fb; --muted:#91a5bd; --cyan:#31d6c4; --orange:#ffad42; }
-    * { box-sizing:border-box } body { margin:0; font:15px system-ui,sans-serif;
-      background:radial-gradient(circle at 80% 0,#123552 0,transparent 38%),var(--bg);
-      color:var(--text) } main { max-width:1100px; margin:auto; padding:36px 22px }
-    header { display:flex; justify-content:space-between; gap:20px; align-items:center }
-    h1 { margin:0; letter-spacing:-1px } .tag { color:var(--cyan); font:12px monospace }
-    button { border:0; border-radius:8px; padding:12px 18px; background:var(--cyan);
-      color:#031513; font-weight:700; cursor:pointer } button:disabled { opacity:.55 }
-    .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin:30px 0 }
-    .card { background:linear-gradient(145deg,#14253a,#0d192a); border:1px solid var(--line);
-      border-radius:12px; padding:20px; box-shadow:0 18px 40px #0004 }
-    .metric { font-size:32px; font-weight:750; margin-top:8px } .muted { color:var(--muted) }
-    table { width:100%; border-collapse:collapse } th,td { text-align:left;
-      padding:13px 10px; border-bottom:1px solid var(--line) } th { color:var(--muted);
-      font-size:12px; text-transform:uppercase } .high { color:var(--orange); font-weight:700 }
-    #status { min-height:22px; margin-top:10px; color:var(--cyan) }
-    @media(max-width:700px){ header{align-items:flex-start;flex-direction:column}
-      .grid{grid-template-columns:1fr} .hide-mobile{display:none} }
-  </style>
+  <meta name="description" content="Centro local de operaciones defensivas CyberSimAI">
+  <title>CyberSimAI | Centro de operaciones</title>
+  <link rel="stylesheet" href="/assets/dashboard.css">
 </head>
-<body><main>
-  <header><div><div class="tag">LABORATORIO DEFENSIVO // ACCESO CONTROLADO</div>
-    <h1>CyberSimAI</h1><p class="muted">Detección explicable y evidencia auditable</p></div>
-    <button id="simulate">Ejecutar simulación segura</button></header>
-  <div class="card" style="margin:20px 0">
-    <label for="api-key" class="muted">Clave de acceso temporal</label>
-    <div style="display:flex;gap:10px;margin-top:8px">
-      <input id="api-key" type="password" autocomplete="off" style="flex:1;padding:11px"
-        placeholder="Copie la clave mostrada en la terminal">
-      <button id="connect" type="button">Conectar</button>
-    </div>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Navegación principal">
+      <a class="brand" href="#overview" aria-label="CyberSimAI, inicio"><span class="brand-mark" aria-hidden="true">CS</span><span><strong>CyberSim</strong><em>AI</em></span></a>
+      <nav><a class="nav-item active" href="#overview"><span aria-hidden="true">⌂</span>Resumen</a><a class="nav-item" href="#alerts-panel"><span aria-hidden="true">◇</span>Alertas</a><a class="nav-item" href="#events-panel"><span aria-hidden="true">≋</span>Eventos</a><a class="nav-item" href="#access-panel"><span aria-hidden="true">⌾</span>Acceso</a></nav>
+      <div class="sidebar-foot"><span class="status-dot" aria-hidden="true"></span><div><strong>Motor defensivo</strong><small>Operativo · entorno local</small></div></div>
+    </aside>
+    <main>
+      <header class="topbar"><div><p class="eyebrow">CENTRO DE OPERACIONES DE SEGURIDAD</p><h1>Panorama de amenazas</h1><p class="subtitle">Señales explicables, evidencia verificable y decisiones humanas.</p></div><button class="primary" id="simulate" type="button" disabled><span aria-hidden="true">▶</span> Ejecutar simulación</button></header>
+      <section id="access-panel" class="access-card" aria-labelledby="access-title">
+        <div><span class="access-icon" aria-hidden="true">⌁</span><div><h2 id="access-title">Conexión segura</h2><p>Use la clave temporal generada al iniciar el servidor.</p></div></div>
+        <div class="access-form"><label class="sr-only" for="api-key">Clave de acceso temporal</label><input id="api-key" type="password" autocomplete="off" placeholder="Clave de acceso temporal"><button class="secondary" id="connect" type="button">Conectar</button></div>
+        <p id="status" class="status-message" role="status">Esperando autenticación.</p>
+      </section>
+      <section id="overview" class="metrics" aria-label="Indicadores principales">
+        <article class="metric-card accent-cyan"><span class="metric-icon" aria-hidden="true">≋</span><div><p>Eventos analizados</p><strong id="events">—</strong><small>Telemetría registrada</small></div></article>
+        <article class="metric-card accent-amber"><span class="metric-icon" aria-hidden="true">◇</span><div><p>Alertas activas</p><strong id="alerts">—</strong><small id="high-count">— de alta prioridad</small></div></article>
+        <article class="metric-card accent-violet"><span class="metric-icon" aria-hidden="true">◎</span><div><p>Riesgo promedio</p><strong id="average-risk">—</strong><small>Sobre 100 puntos</small></div></article>
+        <article class="metric-card accent-green"><span class="metric-icon" aria-hidden="true">✓</span><div><p>Estado del motor</p><strong class="engine-state">Activo</strong><small>Reglas operativas</small></div></article>
+      </section>
+      <section class="analysis-grid">
+        <article class="panel severity-panel"><div class="panel-heading"><div><p class="eyebrow">DISTRIBUCIÓN</p><h2>Alertas por severidad</h2></div></div><div class="severity-chart" id="severity-chart" aria-label="Distribución de alertas por severidad"><div class="empty-state">Conecte el panel para cargar los indicadores.</div></div></article>
+        <article class="panel posture-panel"><div class="panel-heading"><div><p class="eyebrow">POSTURA ACTUAL</p><h2>Lectura del laboratorio</h2></div></div><div class="posture-score"><div class="score-ring"><strong id="posture-score">—</strong><span>/100</span></div><div><strong id="posture-label">Sin evaluar</strong><p id="posture-help">Ejecute una simulación para obtener una lectura.</p></div></div><div class="principle"><span aria-hidden="true">i</span><p>El riesgo es una señal para investigar; CyberSimAI no declara incidentes automáticamente.</p></div></article>
+      </section>
+      <section id="alerts-panel" class="panel table-panel">
+        <div class="panel-heading responsive-heading"><div><p class="eyebrow">BANDEJA DE INVESTIGACIÓN</p><h2>Alertas recientes</h2></div><div class="filters"><label class="search-box"><span class="sr-only">Buscar alertas</span><span aria-hidden="true">⌕</span><input id="alert-search" type="search" placeholder="Buscar detección, IP…"></label><label><span class="sr-only">Filtrar por severidad</span><select id="severity-filter"><option value="all">Todas las severidades</option><option value="critical">Crítica</option><option value="high">Alta</option><option value="medium">Media</option><option value="low">Baja</option></select></label></div></div>
+        <div class="table-wrap"><table><thead><tr><th>Detección</th><th>Severidad</th><th>Riesgo</th><th>Fecha</th><th><span class="sr-only">Acciones</span></th></tr></thead><tbody id="alert-rows"><tr><td colspan="5"><div class="empty-state">No hay datos cargados.</div></td></tr></tbody></table></div>
+      </section>
+      <section id="events-panel" class="panel table-panel"><div class="panel-heading"><div><p class="eyebrow">TRAZABILIDAD</p><h2>Eventos analizados</h2><p class="panel-description">Telemetría usada por los detectores como evidencia.</p></div></div><div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Origen</th><th>Objetivo</th><th>Tipo de evento</th><th>Dato</th></tr></thead><tbody id="event-rows"><tr><td colspan="5"><div class="empty-state">No hay eventos cargados.</div></td></tr></tbody></table></div></section>
+      <footer>CyberSimAI · Laboratorio defensivo local · Toda decisión requiere validación humana</footer>
+    </main>
   </div>
-  <div id="status"></div>
-  <section class="grid">
-    <div class="card"><span class="muted">Eventos almacenados</span><div class="metric" id="events">—</div></div>
-    <div class="card"><span class="muted">Alertas generadas</span><div class="metric" id="alerts">—</div></div>
-    <div class="card"><span class="muted">Estado del motor</span><div class="metric" style="color:var(--cyan)">Activo</div></div>
-  </section>
-  <section class="card"><h2>Alertas recientes</h2><div style="overflow:auto"><table>
-    <thead><tr><th>Fecha UTC</th><th>Detección</th><th>Severidad</th>
-      <th>Riesgo</th><th class="hide-mobile">Detector</th></tr></thead>
-    <tbody id="rows"></tbody></table></div></section>
-  <section class="card" style="margin-top:16px"><h2>Eventos analizados</h2>
-    <p class="muted">Estos son los datos que recibe el detector. La aplicación agrupa por IP y objetivo,
-      y después cuenta los fallos ocurridos dentro de la ventana temporal.</p>
-    <div style="overflow:auto"><table><thead><tr><th>Fecha UTC</th><th>Origen</th>
-      <th>Objetivo</th><th>Evento</th><th>Intento</th></tr></thead>
-      <tbody id="event-rows"></tbody></table></div></section>
-</main><script>
-const button=document.querySelector('#simulate'), status=document.querySelector('#status');
-let apiKey='';
-const headers=()=>({'Authorization':`Bearer ${apiKey}`});
-async function refresh(){
-  const [summary,alerts,events]=await Promise.all([
-    fetch('/api/summary',{headers:headers()}).then(r=>{if(!r.ok)throw Error();return r.json()}),
-    fetch('/api/alerts',{headers:headers()}).then(r=>r.json()),
-    fetch('/api/events',{headers:headers()}).then(r=>r.json())]);
-  document.querySelector('#events').textContent=summary.events;
-  document.querySelector('#alerts').textContent=summary.alerts;
-  document.querySelector('#rows').innerHTML=alerts.length?alerts.map(a=>`<tr>
-    <td>${new Date(a.created_at).toLocaleString()}</td><td>${a.title}</td>
-    <td class="${a.severity}">${a.severity.toUpperCase()}</td><td>${a.risk_score}/100</td>
-    <td class="hide-mobile">${a.detector_version}</td></tr>`).join(''):
-    '<tr><td colspan="5" class="muted">Ejecute la primera simulación.</td></tr>';
-  document.querySelector('#event-rows').innerHTML=events.length?events.slice(0,12).map(e=>`<tr>
-    <td>${new Date(e.occurred_at).toLocaleString()}</td><td>${e.source_ip}</td>
-    <td>${e.target}</td><td>${e.event_type}</td><td>${e.attributes.attempt||'—'}</td>
-    </tr>`).join(''):'<tr><td colspan="5" class="muted">Sin eventos.</td></tr>';
-}
-button.onclick=async()=>{button.disabled=true;status.textContent='Generando y analizando eventos…';
-  try { const r=await fetch('/api/simulations',{method:'POST',headers:headers()}); if(!r.ok)throw Error();
-    const data=await r.json();status.textContent=`Ejecución terminada: ${data.alerts_created} alerta(s).`;
-    await refresh(); } catch {status.textContent='No fue posible ejecutar la simulación.'}
-  finally {button.disabled=false}};
-document.querySelector('#connect').onclick=()=>{
-  apiKey=document.querySelector('#api-key').value;
-  refresh().then(()=>status.textContent='Identidad validada.')
-    .catch(()=>status.textContent='Clave inválida o sin permisos.');
-};
-status.textContent='Ingrese la clave temporal mostrada en la terminal.';
-</script></body></html>"""
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div><aside class="alert-drawer" id="alert-drawer" aria-labelledby="drawer-title" aria-hidden="true"><button class="drawer-close" id="drawer-close" type="button" aria-label="Cerrar detalle">×</button><p class="eyebrow">DETALLE EXPLICABLE</p><h2 id="drawer-title">Alerta</h2><div id="drawer-content"></div></aside>
+  <script src="/assets/dashboard.js" defer></script>
+</body>
+</html>"""
